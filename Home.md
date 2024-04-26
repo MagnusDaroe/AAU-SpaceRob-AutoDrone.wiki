@@ -12,3 +12,7 @@ This wiki contains documentation to the code for Robotics Group 465 at AAU. The 
 ### SOFTWARE:
 - Operating System: Jetson Nano Ubuntu 20.04 image
 - ROS2 Distribution: FOXY - Developed our own package.
+
+
+## Setup
+For setup information check the setup guide
