@@ -47,15 +47,64 @@ When the step 5 successfully has been completed run the following command (still
 
 	sudo make install
 
-# STEP 8:
-- Tilføj følgende til bunden af .bashrc file (ellers skal disse køres hver gang en ny terminal åbnes):
-`	export PATH=$PATH:~/.local/bin`
-	`export PYTHONPATH=$PYTHONPATH:/usr/local/lib`
-	`export PYTHONPATH=$PYTHONPATH:/usr/local/lib/python3.6/pyrealsense2`
+# 7) Add to the .bashrc file
+Add Run the following to add "export PATH=$PATH:~/.local/bin", "export PYTHONPATH=$PYTHONPATH:/usr/local/lib", and "export PYTHONPATH=$PYTHONPATH:/usr/local/lib/python3.6/pyrealsense2" the end of your .bashrc file:
 
+	echo "export PATH=$PATH:~/.local/bin" >> ~/.bashrc
+	echo "export PYTHONPATH=$PYTHONPATH:/usr/local/lib" >> ~/.bashrc
+	echo "export PYTHONPATH=$PYTHONPATH:/usr/local/lib/python3.6/pyrealsense2" >> ~/.bashrc
 
-# STEP 9:
-- efter at have kørte comandoerne fra step 8, i terminalen eller føjet dem til .bashrc filen
+# 8) Validate that the T265 camera can be detected:
+To validate if the T265 camera can be detected lunch the Intel Realsense Viewer by running the following command:
 
+realsense-viewer
 
+If T265 camera can not be detected in the Intel Realsense Viewer program:
+* Look for any error messages
+* If an error message is visible: Click on the 3 dots to elaborate, and copy the suggested command for fixing the error into the terminal.
+* Close the Intel Realsense Viewer program and go to step 9
 
+# 9) Ready to use the T265 camera in python3 with pyrealsense2:
+You should now be ready to use the T265 camera in python3 with pyrealsense2.
+
+You could for example try to run the following code. It will display the images from the to lenses side by side.
+* You can quit the program by pressing the key "q".
+
+`#Get image from T265 camera with fisheye distortion
+
+# First import the library
+import pyrealsense2 as rs
+import numpy as np
+import cv2
+
+arr=np.array([[3],[4]])
+print("test_array: ",arr)
+# Declare RealSense pipeline, encapsulating the actual device and sensors
+pipe = rs.pipeline()
+
+# Build configuation object and request pose data from the T265
+#cfg = rs.config()
+
+#cfg.enable_stream()
+
+# Start streaming with requested configuration
+pipe.start()
+
+stop = True
+try:
+    while stop==True:
+        frames = pipe.wait_for_frames()
+        left_frame = frames.get_fisheye_frame(1)
+        right_frame = frames.get_fisheye_frame(2)
+        if left_frame:
+            image_left = np.asanyarray(left_frame.get_data())
+            image_right = np.asanyarray(right_frame.get_data())
+            images = np.hstack((image_left, image_right))
+            cv2.namedWindow('RealSense', cv2.WINDOW_AUTOSIZE)
+            cv2.imshow('RealSense', images)
+            key = cv2.waitKey(1)
+            if key == 27 or key==ord('q'): # ESC or 'q'
+                stop=False
+
+finally:
+    pipe.stop()`
