@@ -15,8 +15,11 @@ Extract the 'librealsense-2.50.0.zip' file to the folder home
 
 # 3) In extracted file create a dir called build:
 Cd into the extracted file:
+
 	cd ./librealsense-2.50.0
+
 Create a dir called build:
+
 	mkdir /home/librealsense-2.50.0/build
 
 # STEP 4:
