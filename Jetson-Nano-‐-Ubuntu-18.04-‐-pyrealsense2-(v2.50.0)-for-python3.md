@@ -9,11 +9,14 @@ Download the file "Source code (zip)" for Intel® RealSense™ SDK 2.0 (v2.50.0)
 https://github.com/IntelRealSense/librealsense/releases/tag/v2.50.0
 
 
-# STEP 2:
-- Udpak .zip filen i mappen Home
+# 2) Extract .zip flie:
+Extract the 'librealsense-2.50.0.zip' file to the folder home
 
-# STEP 3:
-- opret en Build mappe i /home/librealsense-2.50.0/ med følgende comando:
+
+# 3) In extracted file create a dir called build:
+Cd into the extracted file:
+	cd ./librealsense-2.50.0
+Create a dir called build:
 	mkdir /home/librealsense-2.50.0/build
 
 # STEP 4:
