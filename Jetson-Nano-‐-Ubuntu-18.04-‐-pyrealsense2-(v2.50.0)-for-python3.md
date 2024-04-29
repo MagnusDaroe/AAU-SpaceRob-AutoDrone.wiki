@@ -1,12 +1,13 @@
-Guide til at få pyrealsense2 til python3 til at funger, så man kan bruge T265 på Jetson Nano.
+Written 04-2024
+This is a guide for getting pyrealsense2 (v2.50.0) for python3 to work on a Jetson Nano running Ubuntu 18.04. 
+This will enable the use of the Intel Realsense T265 tracking camera with python. The T265 camera is only supported up to version v2.50.0.3812, with newer versions the camera will not work.
 
 
-# STEP 1:
-- Download filen "Source code (zip)" til Intel® RealSense™ SDK 2.0 (v2.50.0) fra følgende link
-	-https://github.com/IntelRealSense/librealsense/releases/tag/v2.50.0
 
-	NOTE:
-		Intel Realsense T265 er kun suportet i versionerne til og med v2.50.0.3812, ved nyere versioner vil T265 ikke fungere!
+# STEP 1 - Download Source code:
+Download the file "Source code (zip)" for Intel® RealSense™ SDK 2.0 (v2.50.0) from the following link:
+https://github.com/IntelRealSense/librealsense/releases/tag/v2.50.0
+
 
 # STEP 2:
 - Udpak .zip filen i mappen Home
