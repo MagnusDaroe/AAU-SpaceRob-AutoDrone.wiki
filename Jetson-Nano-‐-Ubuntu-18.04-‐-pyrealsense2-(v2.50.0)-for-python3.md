@@ -4,7 +4,7 @@ This will enable the use of the Intel Realsense T265 tracking camera with python
 
 
 
-#1) Download Source code:
+# 1) Download Source code:
 Download the file "Source code (zip)" for Intel® RealSense™ SDK 2.0 (v2.50.0) from the following link:
 https://github.com/IntelRealSense/librealsense/releases/tag/v2.50.0
 
