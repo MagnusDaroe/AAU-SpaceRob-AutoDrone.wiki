@@ -64,7 +64,18 @@ If T265 camera can not be detected in the Intel Realsense Viewer program:
 * If an error message is visible: Click on the 3 dots to elaborate, and copy the suggested command for fixing the error into the terminal.
 * Close the Intel Realsense Viewer program and go to step 9
 
-# 9) Ready to use the T265 camera in python3 with pyrealsense2:
+# 9) Deal with python package restructuring:
+Because your pyrealsense2 package is not necessarily in site-packages. You will fist need to identify where your pyrealsense2 is, by running the following command:
+
+	python -c "import sys; print(sys.path)"
+
+Mine was in "/usr/local/lib/python3.6/pyrealsense2"
+
+Then copy the __init__.py file in your package's folder, by modifying (with the path found) and running the following command:
+
+	sudo cp ~/librealsense-2.50.0/wrappers/python/pyrealsense2/__init__.py /usr/local/lib/python3.6/pyrealsense2/
+
+# 10) Ready to use the T265 camera in python3 with pyrealsense2:
 You should now be ready to use the T265 camera in python3 with pyrealsense2.
 
 You could for example try to run the following python code. It will display the images from the to lenses side by side.
