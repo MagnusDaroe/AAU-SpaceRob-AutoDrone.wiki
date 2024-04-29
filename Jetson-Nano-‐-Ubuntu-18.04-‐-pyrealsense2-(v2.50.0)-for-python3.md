@@ -77,8 +77,7 @@ import pyrealsense2 as rs
 import numpy as np
 import cv2
 
-arr=np.array([[3],[4]])
-print("test_array: ",arr)
+
 # Declare RealSense pipeline, encapsulating the actual device and sensors
 pipe = rs.pipeline()
 
