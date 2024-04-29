@@ -67,11 +67,11 @@ If T265 camera can not be detected in the Intel Realsense Viewer program:
 # 9) Ready to use the T265 camera in python3 with pyrealsense2:
 You should now be ready to use the T265 camera in python3 with pyrealsense2.
 
-You could for example try to run the following code. It will display the images from the to lenses side by side.
+You could for example try to run the following python code. It will display the images from the to lenses side by side.
 * You can quit the program by pressing the key "q".
 
 
-`#Get image from T265 camera with fisheye distortion`
+`#Get images from T265 camera`
 
 `# First import the library`
 `import pyrealsense2 as rs`
@@ -81,11 +81,6 @@ You could for example try to run the following code. It will display the images 
 
 `# Declare RealSense pipeline, encapsulating the actual device and sensors`
 `pipe = rs.pipeline()`
-
-`# Build configuation object and request pose data from the T265`
-`#cfg = rs.config()`
-
-`#cfg.enable_stream()`
 
 `# Start streaming with requested configuration`
 `pipe.start()`
