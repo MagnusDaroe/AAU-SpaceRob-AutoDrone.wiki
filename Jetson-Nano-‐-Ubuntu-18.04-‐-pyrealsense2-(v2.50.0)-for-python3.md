@@ -22,10 +22,6 @@ Create a dir called build:
 
 	mkdir /home/librealsense-2.50.0/build
 
-# STEP 4:
-- cd ind i mappen fra home:
-	cd ./librealsense-2.50.0/build
-
 # 4) Cd into build and run CMake command:
 Cd into the created build dir:
 
