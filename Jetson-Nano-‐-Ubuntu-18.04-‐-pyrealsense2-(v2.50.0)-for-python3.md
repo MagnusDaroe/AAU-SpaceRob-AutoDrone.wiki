@@ -17,7 +17,7 @@ Extract the 'librealsense-2.50.0.zip' file to the folder home
 
 Create a dir called build:
 
-	mkdir /home/librealsense-2.50.0/build
+	mkdir ./librealsense-2.50.0/build
 
 # 4) Cd into build and run CMake command:
 Cd into the created build dir:
