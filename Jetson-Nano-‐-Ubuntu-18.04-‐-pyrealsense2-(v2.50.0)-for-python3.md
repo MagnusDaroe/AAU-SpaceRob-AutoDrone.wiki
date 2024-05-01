@@ -26,7 +26,7 @@ Cd into the created build dir:
 
 Run the following CMake command:
 
-cmake ../ -DFORCE_RSUSB_BACKEND=ON -DBUILD_PYTHON_BINDINGS:bool=true -DPYTHON_EXECUTABLE=/usr/bin/python3.6 -DCMAKE_BUILD_TYPE=release -DBUILD_EXAMPLES=true -DBUILD_GRAPHICAL_EXAMPLES=true -DBUILD_WITH_CUDA:bool=true
+`cmake ../ -DFORCE_RSUSB_BACKEND=ON -DBUILD_PYTHON_BINDINGS:bool=true -DPYTHON_EXECUTABLE=/usr/bin/python3.6 -DCMAKE_BUILD_TYPE=release -DBUILD_EXAMPLES=true -DBUILD_GRAPHICAL_EXAMPLES=true -DBUILD_WITH_CUDA:bool=true`
 
 If error occur try to run: `export CUDACXX=/usr/local/cuda/bin/nvcc` and then the command above again.
 
@@ -37,7 +37,7 @@ If error occur try to run: `export CUDACXX=/usr/local/cuda/bin/nvcc` and then th
 # 5) Still in the build dir, make -j4:
 Still in the build dir (/home/librealsense-2.50.0/build), run the following command:
 
-make -j4
+`make -j4`
 
 But note:
 * That this process requires a lot of memory. It is therefore recommended to close all other programs running.
