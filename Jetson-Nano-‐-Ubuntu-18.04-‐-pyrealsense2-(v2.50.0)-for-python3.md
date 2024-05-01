@@ -59,7 +59,7 @@ Add Run the following to add "export PATH=$PATH:~/.local/bin", "export PYTHONPAT
 # 8) Validate that the T265 camera can be detected:
 To validate if the T265 camera can be detected lunch the Intel Realsense Viewer by running the following command:
 
-realsense-viewer
+`realsense-viewer`
 
 If T265 camera can not be detected in the Intel Realsense Viewer program:
 * Look for any error messages
