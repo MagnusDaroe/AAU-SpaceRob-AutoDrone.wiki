@@ -1,132 +1,37 @@
 # Setup Guide
-Written 04-2024. To get started, download the image from the link provided onto a microSD card (64 GB recommended for flight data logging). Use a tool like BalenaEtcher to flash the image onto the microSD card. Here’s the link: https://github.com/Qengineering/Jetson-Nano-Ubuntu-20-image
+Written 04-2024. To get started, download the image from the link provided onto a microSD card (64 GB used in this project). Use a tool like BalenaEtcher to flash the image onto the microSD card. Here’s the link: https://developer.nvidia.com/embedded/learn/get-started-jetson-nano-devkit#write
 
 
-This guide is for the Jetson Nano - Ubuntu 20.04 image. The goal of this project is to control a drone autonomously with an onboard computer, such that it can compete in the ERC competetion.
+This guide is for the Jetson Nano - Ubuntu 18.04 image. The goal of this project is to control a drone autonomously with an onboard computer, such that it can compete in the ERC competetion.
  
 Flash the image and boot the Jetson Nano. Password: Jetson.
 
 Start by fixing keyboard language if needed. And other user settings.
 
-## 1. Fix the partition of the drive.
-Check if the drive only have part of its storage allocated. In our case only 26 GB was partioned.
-
-Run in terminal:
-	
-	df -h
-
-If expected valus are returned skip this part. Else run the following command:
- 
- 	sudo apt-get install gparted
-	
-Resize current partion until it is taking up as much of the available space as possible. Check again with:
-	
-	df -h
-	
-## 2. Check CMake version. 
-It is imperative the CMake version is updated to the newest available version for our setup. Else there will be problems installing ROS2.
-
-Link: 
-	
- 	https://askubuntu.com/questions/355565/how-do-i-install-the-latest-version-of-cmake-from-the-command-line
-	
-Run:
-	
- 	CMake --version
-	
-We want CMake 3.20 or later. If it is newer than this version, you can skip section 2.
- 	
-Run:
- 
- 	sudo apt purge --autoremove cmake
- 	sudo apt update && \
-	sudo apt install -y software-properties-common lsb-release && \
-	sudo apt clean all
- 
-	sudo apt upgrade
- 	
- 	wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null | gpg --dearmor - | sudo tee /etc/apt/trusted.gpg.d/kitware.gpg >/dev/null
- 	
- 	sudo apt update
-	sudo apt install kitware-archive-keyring
-	sudo rm /etc/apt/trusted.gpg.d/kitware.gpg
-	
-Run "Sudo apt update" again to see if it worked. If kitware provides any key errors, you must fix it. (I had one, but fixed it by flashing new os).
-	
-	Sudo apt update
- 
-	sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 6AF7F09730B3F0A4
-	
-	sudo apt update
-	sudo apt install cmake
-	
-	Finish by checking you new version with "cmake --version". I had cmake --version
-
-## 3. Install ROS2
-If the ROS2 installation guide in the following link does not work. Use ours based on second link.
+## 1. Install ROS2
+Install ros2, use debian packeges.
 
 Installation guide:
 
-	https://docs.ros.org/en/foxy/Installation/Ubuntu-Install-Debians.html
+	https://docs.ros.org/en/dashing/Installation/Ubuntu-Install-Debians.html
 
-Key issue fix:
+## 2. Build a ROS2 workspace on the Onboard computer.
+Clone the repository to the onboard computer. We used Github-desktop and placed it in the home path contrary to the normal location in the documents folder. This was done to make it more accessible through the terminal.
 
- 	https://answers.ros.org/question/398460/how-to-add-a-pubkey/
+To install Github-desktop use pi-apps: 
 
-Run:
-	
- 	locale
-
-If UTF-8, continue.
-		
-Run:
-	
- 	sudo apt install software-properties-common
-	sudo add-apt-repository universe
-		
-If it returned expected results, then continue.
-	
-Run:
-	
-	sudo apt update && sudo apt install curl -y
-	sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg
-	echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(source /etc/os-release && echo $UBUNTU_CODENAME) main" | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
-	sudo apt update
-	sudo apt upgrade
-	
-If it returned expected results, then continue.
-	
-
-Install ROS2 FOXY with desktop:
-	
- 	sudo apt install ros-foxy-desktop python3-argcomplete
-	sudo apt install ros-dev-tools
-		
-Install colcon (should be installed with ros-dev-tools):
-	
-	sudo apt install python3-colcon-common-extensions
-	
-If it returned expected results, then continue. 
-	
-Install Python dependencies:
-	
-	pip install --user -U empy==3.3.4 pyros-genmsg setuptools
-
- You should now have working ROS2 Distrubution on the onboard computer. 
- 
-## 4. Build a ROS2 workspace on the Onboard computer.
-Clone the repository to the onboard computer. We used github-desktop, and placed it in the home path contrary to the normal location in the documents folder. This was done to make it more accessible trough the terminal.
+https://pi-apps.io/install-app/install-github-desktop-on-raspberry-pi/#:~:text=Install%20Github%20Desktop%20on%20Raspberry%20Pi%20%23%201,Install%20Pi-Apps%20%23%204%20Install%20Github%20Desktop%20%23
 
 Open a terminal on the onboard computer, and navigate the location of the workspace. Use the following command to build it. This must be done every time a modification is made to it.
 
 	colcon build
 
-For simplicity you should also make your terminal echo these commands at startup:
+For simplicity, you should also make your terminal echo these commands at startup:
 
-	echo "source /opt/ros/foxy/setup.bash" >> ~/.bashrc
+	echo "source /opt/ros/dashing/setup.bash" >> ~/.bashrc
 	echo "sudo chmod 666 /dev/ttyTHS1" >> ~/.bashrc 
  	
-In the drone package, there are five things to look out for when you want to modify it yourself: the scripts, msg, and src folders, as well as the CMakeLists.txt and package.xml files.
+echo "sudo chmod 666 /dev/ttyTHS1" >> ~/.bashrc is very important, as permission to serial communication will else not be possible. In the drone package, there are five things to look out for when you want to modify it yourself: the scripts, msg, and src folders, as well as the CMakeLists.txt and package.xml files.
 
 The setup is as follows:
 
@@ -171,7 +76,3 @@ Assemble the drone - This includes:
    	- FC_GND (PIN 6 from the left): Nano_GND (pin ***9***)
 
 Now calibrate the sensors on the drone. After a calibration is made, the drone should be ready for liftoff!
-
-## 6. Test out your hardware
-
-... 
