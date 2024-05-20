@@ -49,7 +49,7 @@ To use python or cpp files you make yourself add their path to the CMakeLists.tx
  	 DESTINATION lib/${PROJECT_NAME}
 	)
 
-## 5. Assemble drone, setup the FC and the onboard computer.
+## 3. Assemble drone, setup the FC and the onboard computer.
 Using QGroundControl download the latest firmware to your board. Change the following setting and calibrate it.
 
 Settings to be modified:
@@ -76,3 +76,6 @@ Assemble the drone - This includes:
    	- FC_GND (PIN 6 from the left): Nano_GND (pin ***9***)
 
 Now calibrate the sensors on the drone. After a calibration is made, the drone should be ready for liftoff!
+
+## 4. Make the camera work
+The camera was not implemented in a final form. It was able to run, but the package was not built to use it. To use the camera, follow the camera guide in this wiki - Good luck :D
