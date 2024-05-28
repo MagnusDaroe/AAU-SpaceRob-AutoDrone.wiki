@@ -24,12 +24,13 @@ insert at the button of the file:
 
 ###Example for jetson nano
 
-`fc() {`
-    `cd AAU-SpaceRob-AutoDrone/`
-    `source /opt/ros/dashing/setup.bash`
-    `source install/local_setup.bash`
-    `echo "Commands executed successfully."`
-`}`
+fc() {
+    cd AAU-SpaceRob-AutoDrone/
+    source /opt/ros/dashing/setup.bash
+    source install/local_setup.bash
+    echo "Commands executed successfully."
+}
+
 
 
 
