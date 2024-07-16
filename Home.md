@@ -10,8 +10,8 @@ This wiki contains documentation to the code for Robotics Group 465 at AAU. The 
 - Onboard Computer: Jetson Nano
 
 ### SOFTWARE:
-- Operating System: Jetson Nano Ubuntu 20.04 image
-- ROS2 Distribution: FOXY - Developed our own package.
+- Operating System: Jetson Nano Ubuntu 18.04 image
+- ROS2 Distribution: dashing - Developed our own package.
 
 
 ## Setup
